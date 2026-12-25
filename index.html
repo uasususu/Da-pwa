@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dating-PWA</title>
+<meta name="theme-color" content="#F8F5F0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"wasm-feature-detect":"https://cdn.jsdelivr.net/npm/wasm-feature-detect@1.8.0/dist/esm/index.js"}}</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.200 3-5.500A5.500 5.500 0 0 0 16.500 3c-1.800 0-3 .5-4.500 2-1.500-1.500-2.700-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4 3 5.500l7 7Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.300-4.300"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.900 20A9 9 0 1 0 4 16.100L2 22Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.500 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"/><circle cx="12" cy="13" r="3"/></symbol>
+</svg>
+
+<main id="app">
+  <section class="screen" id="discover">
+    <header class="topbar">
+      <h1>Discover</h1>
+      <button class="round dark" id="filter-btn" aria-label="Filters"><svg class="i"><use href="#i-sliders"/></svg></button>
+      <button class="round" id="activity-btn" aria-label="Activity" data-open="activity"><svg class="i"><use href="#i-heart"/></svg><span class="dot" id="activity-dot" hidden></span></button>
+    </header>
+    <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="search" type="search" maxlength="50" placeholder="Search city or interest" aria-label="Search"></label>
+    <div class="pills" id="pills">
+      <button aria-pressed="true" data-filter="for_you">For You</button>
+      <button aria-pressed="false" data-filter="recent">Recently Active</button>
+      <button aria-pressed="false" data-filter="top_picks">Daily Top Picks</button>
+    </div>
+    <div class="grid" id="feed" aria-live="polite">
+      <div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="likes" hidden>
+    <header class="topbar"><h1>Likes</h1></header>
+    <div class="stats"><span><b id="roses">0</b> roses</span><span><b id="boosts">0</b> boosts</span>
+      <button class="btn" id="boost-btn"><svg class="i"><use href="#i-zap"/></svg><span id="boost-label">Boost for 30 min</span></button></div>
+    <div class="grid" id="likes-grid"></div>
+  </section>
+
+  <section class="screen" id="matches" hidden>
+    <header class="topbar"><h1>Matches</h1></header>
+    <ul class="list" id="match-list"></ul>
+  </section>
+
+  <section class="screen" id="profile" hidden>
+    <header class="topbar"><h1>Profile</h1></header>
+    <div class="grid" id="photo-slots"></div>
+    <input type="file" id="photo-input" accept="image/*" hidden>
+    <button class="btn" id="verify-btn"><svg class="i"><use href="#i-camera"/></svg>Verify with a selfie</button>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-tab="discover" aria-current="page"><svg class="i"><use href="#i-grid"/></svg>Discover</button>
+  <button data-tab="likes"><svg class="i"><use href="#i-heart"/></svg>Likes</button>
+  <button data-tab="matches"><svg class="i"><use href="#i-chat"/></svg>Matches</button>
+  <button data-tab="profile"><svg class="i"><use href="#i-user"/></svg>Profile</button>
+</nav>
+
+<section class="sheet" id="profile-sheet" role="dialog" aria-modal="true" aria-label="Profile" inert>
+  <button class="round close" data-close aria-label="Close profile"><svg class="i"><use href="#i-down"/></svg></button>
+  <div class="sheet-body" id="profile-body"></div>
+  <div class="actions">
+    <button class="round big" id="pass-btn" aria-label="Pass"><svg class="i"><use href="#i-x"/></svg></button>
+    <button class="round big coral" id="like-btn" aria-label="Like"><svg class="i"><use href="#i-heart"/></svg></button>
+  </div>
+</section>
+
+<section class="sheet bottom" id="activity" role="dialog" aria-modal="true" aria-label="Activity" inert>
+  <header class="topbar"><h2>Activity</h2><button class="round" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></header>
+  <ul class="list sheet-body" id="activity-list"></ul>
+</section>
+
+<div class="match" id="match-overlay" role="alertdialog" aria-label="It’s a match" hidden>
+  <h2>It’s a Match!</h2><p id="match-text"></p><button class="btn" id="match-chat">Send a message</button>
+</div>
+
+<script type="module" src="ui.js"></script>
+</body>
+</html>
