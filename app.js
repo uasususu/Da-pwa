@@ -1,8 +1,10 @@
 import { createClient } from 'https://jsdelivr.net';
 import { haptic, openSheet, closeSheet } from './ui.js';
 
-const SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+const SUPABASE_URL = 'https://yubwryodyittwkqavifn.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_1-z_gZgabBasI0MchYPdvg_DrxDaLu4';
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let currentUser = null;
